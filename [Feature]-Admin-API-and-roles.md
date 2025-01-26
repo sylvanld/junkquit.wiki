@@ -1,5 +1,3 @@
-# [Feature] Admin API and roles
-
 ## Motivation
 
 Additionally to resource-specific permissions that apply to all users, app would benefit having an administrative API.
