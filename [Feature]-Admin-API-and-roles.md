@@ -1,4 +1,4 @@
-## Motivation
+# Motivation
 
 Additionally to resource-specific permissions that apply to all users, app would benefit having an administrative API.
 This admin-only API could allow administrator to
@@ -8,9 +8,9 @@ This admin-only API could allow administrator to
 
 In order to simplify the developer's job, access to each administrative endpoint must be delegable. Endpoint is associated to its own permission, that can be granted to any user, either directly, either with a batch of permissions through a role.
 
-## REST API endpoints
+# REST API endpoints
 
-### Create role in application
+## Create role in application
 
 **Endpoint**
 
@@ -37,7 +37,7 @@ POST /roles
 }
 ```
 
-### List application roles
+## List application roles
 
 This endpoint is used to browse roles that can be assigned to a user.
 
@@ -64,7 +64,7 @@ GET /roles/{roleId}/permissions
 ]
 ```
 
-### List permissions associated to a role
+## List permissions associated to a role
 
 ```
 GET /roles/{roleId}/permissions
@@ -83,7 +83,7 @@ GET /roles/{roleId}/permissions
 ]
 ```
 
-### Add permission to a role
+## Add permission to a role
 
 ```sh
 POST /roles/{roleId}/permissions
@@ -95,7 +95,7 @@ POST /roles/{roleId}/permissions
 }
 ```
 
-### List user roles
+## List user roles
 
 This endpoint allows listing roles for a user. A user should be able to access its own roles list, and an admin the role list of everyone.
 
@@ -113,19 +113,19 @@ GET /users/{userId}/roles
 ]
 ```
 
-### Grant role to a user
+## Grant role to a user
 
 ```
 POST /users/{userId}/roles/{roleId}/grant
 ```
 
-### Revoke user role
+## Revoke user role
 
 ```
 POST /users/{userId}/roles/{roleId}/revoke
 ```
 
-### List all user permissions
+## List all user permissions
 
 ```
 GET /users/{userId}/permissions
@@ -157,13 +157,13 @@ GET /users/{userId}/permissions
 ]
 ```
 
-## Implementation
+# Implementation
 
 There are 2 types of role-protected endpoints:
 - Admin endpoints that requires specific permission (e.g: `POST /ingredients` with permission `ingredient:create`)
 - Private endpoint where having admin permission allows bypassing verification mechanism (e.g `GET /users/{userId}/roles`)
 
-### Requires admin permission
+## Requires admin permission
 
 If user performing request does not have expected permission, `RequiresPermission` dependency rejects requests with `HTTP 403`.
 
@@ -178,7 +178,7 @@ async def create_ingredient_endpoint():
    """Create new ingredient"""
 ```
 
-### Bypass resource specific permission
+## Bypass resource specific permission
 
 If user performing request does not have admin permission, a boolean variable indicates it and it is up to endpoint to decide how to behave if current user does not have admin permission.
 
